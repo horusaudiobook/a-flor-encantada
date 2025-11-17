@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A FLOR ENCANTADA - Produtos Naturais</title>
+    <style>
+        /* Reset e estilos gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f9fc;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Cabeçalho */
+        header {
+            background-color: #2a7f62;
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 28px;
+            margin-left: 10px;
+        }
+        
+        .logo-icon {
+            font-size: 32px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #e0f7e9;
+        }
+        
+        /* Banner principal */
+        .hero {
+            background: linear-gradient(rgba(42, 127, 98, 0.8), rgba(42, 127, 98, 0.9)), url('https://images.unsplash.com/photo-1585435557343-3b092031d5ad?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #dc2626;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #b91c1c;
+        }
+
+        .btn-small {
+            padding: 8px 20px;
+            font-size: 14px;
+            margin: 5px;
+            width: calc(50% - 10px);
+            background-color: #dc2626;
+        }
+
+        .btn-small:hover {
+            background-color: #b91c1c;
+        }
+        
+        /* Seção de produtos */
+        .products {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #2a7f62;
+            font-size: 32px;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .product-image {
+            height: 200px;
+            background-color: #f0f7f4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .product-image img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-name {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #2a7f62;
+        }
+        
+        .product-description {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 14px;
+            max-height: 120px;
+            overflow-y: auto;
+        }
+        
+        .product-price {
+            font-size: 22px;
+            font-weight: bold;
+            color: #dc2626;
+            margin-bottom: 15px;
+        }
+
+        .size-options {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .size-option {
+            text-align: center;
+            flex: 1;
+            margin: 0 5px;
+        }
+
+        .size-label {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .size-price {
+            font-size: 18px;
+            font-weight: bold;
+            color: #dc2626;
+        }
+        
+        .buy-btn {
+            width: 100%;
+            text-align: center;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        
+        /* Seção sobre */
+        .about {
+            background-color: #e8f4f0;
+            padding: 80px 0;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h2 {
+            color: #2a7f62;
+            margin-bottom: 20px;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Seção Política de Privacidade */
+        .privacy-policy {
+            background-color: #f8f9fa;
+            padding: 60px 0;
+        }
+
+        .privacy-content {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .privacy-content h2 {
+            color: #2a7f62;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .privacy-content p {
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+        
+        /* Botão flutuante do WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: white;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128c7e;
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .whatsapp-float::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border-radius: 50px;
+            background-color: rgba(37, 211, 102, 0.3);
+            z-index: -1;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+            70% {
+                transform: scale(1.2);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 0;
+            }
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #2a7f62;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #e0f7e9;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 20px;
+                justify-content: center;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .hero h2 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+
+            .btn-container {
+                flex-direction: column;
+            }
+
+            .btn-small {
+                width: 100%;
+                margin: 5px 0;
+            }
+
+            .whatsapp-float {
+                width: 55px;
+                height: 55px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 26px;
+            }
+
+            .privacy-content {
+                padding: 30px 20px;
+                margin: 0 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">🌺</span>
+                    <h1>A Flor Encantada</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#produtos">Produtos</a></li>
+                        <li><a href="#sobre">Sobre</a></li>
+                        <li><a href="#privacidade">Privacidade</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Banner principal -->
+    <section class="hero">
+        <div class="container">
+            <h2>A cura vem da natureza!</h2>
+            <p>Comprove o poder da Flor Encantada com nossa linha completa de fitoterápicos de alta qualidade para equilibrar o corpo e a mente.</p>
+            <a href="#produtos" class="btn">Ver Produtos</a>
+        </div>
+    </section>
+
+    <!-- Seção de produtos -->
+    <section class="products" id="produtos">
+        <div class="container">
+            <h2 class="section-title">Nossos Produtos</h2>
+            <div class="products-grid">
+                <!-- Produto 1 - Lubrificante Íntimo Natural -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.ibb.co/R4ZJYfqk/file-000000006af4720e877de025e66b4f4a.png">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Lubrificante Íntimo Natural</h3>
+                        <p class="product-description">Formulado com ingredientes naturais para oferecer conforto e prazer a homens e mulheres. Proporciona suavidade, hidratação e uma experiência íntima mais leve e consciente. Ideal para quem busca bem-estar sem químicos agressivos.</p>
+                        
+                        <div class="size-options">
+                            <div class="size-option">
+                                <div class="size-label">10ml</div>
+                                <div class="size-price">R$ 60,00</div>
+                            </div>
+                            <div class="size-option">
+                                <div class="size-label">30ml</div>
+                                <div class="size-price">R$ 100,00</div>
+                            </div>
+                        </div>
+                        
+                        <div class="btn-container">
+                            <a href="https://mpago.li/21pk8Q7" class="btn btn-small" target="_blank">Comprar 10ml</a>
+                            <a href="https://mpago.la/1UDpNKi" class="btn btn-small" target="_blank">Comprar 30ml</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Produto 2 - Óleo Pet -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.ibb.co/d4P73pyw/file-000000004d5071f5bceadfd87c998835.png" alt="Óleo Pet – Uso Veterinário">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Óleo Pet – Uso Veterinário</h3>
+                        <p class="product-description">Produto desenvolvido especialmente para o bem-estar animal, feito com extrato 100% natural. Ideal para auxiliar no equilíbrio físico e emocional dos pets, oferecendo uma alternativa segura e não invasiva para o cuidado diário.</p>
+                        
+                        <div class="size-options">
+                            <div class="size-option">
+                                <div class="size-label">10ml</div>
+                                <div class="size-price">R$ 88,00</div>
+                            </div>
+                            <div class="size-option">
+                                <div class="size-label">30ml</div>
+                                <div class="size-price">R$ 161,00</div>
+                            </div>
+                        </div>
+                        
+                        <div class="btn-container">
+                            <a href="https://mpago.la/2hxW1Ai" class="btn btn-small" target="_blank">Comprar 10ml</a>
+                            <a href="https://mpago.la/1B5r7zV" class="btn btn-small" target="_blank">Comprar 30ml</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Produto 3 - Óleo Full Spectrum -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.ibb.co/5XgRyBD7/file-00000000064471f5924ca06ffa3243fa.png" alt="Óleo Full Spectrum – Extrato Completo da Flor">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Óleo Full Spectrum</h3>
+                        <p class="product-description">Formulação integral que preserva todo o potencial terapêutico da planta. Contém canabinoides, terpenos e compostos naturais que atuam em conjunto para oferecer um efeito mais amplo e eficaz.</p>
+                        <div class="product-price">R$ 333,00</div>
+                        <a href="https://mpago.la/1rJ4hTF" class="btn buy-btn" target="_blank">Comprar Agora</a>
+                    </div>
+                </div>
+                
+                <!-- Produto 4 - Óleo Cannabidiol -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.ibb.co/1YcWXLyD/file-00000000a34871f58249b6e791b610ea.png" alt="Óleo Cannabidiol">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Óleo Cannabidiol (CBD)</h3>
+                        <p class="product-description">Extraído exclusivamente do canabidiol (CBD), o componente mais clássico e pioneiro da planta. Por ser isolado, oferece uma ação mais suave e gradual, ideal para quem busca resultados consistentes com menor intensidade de efeitos.</p>
+                        <div class="product-price">R$ 388,00</div>
+                        <a href="https://mpago.la/16yCJ6T" class="btn buy-btn" target="_blank">Comprar Agora</a>
+                    </div>
+                </div>
+                
+                <!-- Produto 5 - Óleo Broad Spectrum -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.ibb.co/Pqp3v6Y/file-000000008e7871f5ac4ade71e51c23e6.png" alt="Óleo Broad Spectrum – Espectro Amplo">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Óleo Broad Spectrum</h3>
+                        <p class="product-description">Extrato purificado que preserva diversos canabinoides e terpenos da planta, porém sem THC. Mantém boa parte do efeito comitiva, entregando potência terapêutica com mais segurança para quem busca zero psicoatividade.</p>
+                        <div class="product-price">R$ 350,00</div>
+                        <a href="https://mpago.la/2Z6M9QT" class="btn buy-btn" target="_blank">Comprar Agora</a>
+                    </div>
+                </div>
+                
+                <!-- Produto 6 - Óleo Extra Forte -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.ibb.co/cSYCyhf1/file-000000003ac071f59f676a580db7baae.png" alt="Óleo Extra Forte – Concentração Maior">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Óleo Extra Forte</h3>
+                        <p class="product-description">Formulação de alta potência, desenvolvida para quem precisa de resultados mais intensos e rápidos. Possui maior concentração de compostos ativos, oferecendo uma ação profunda e eficaz mesmo em casos mais resistentes.</p>
+                        <div class="product-price">R$ 420,00</div>
+                        <a href="https://mpago.la/2uPdNWU" class="btn buy-btn" target="_blank">Comprar Agora</a>
+                    </div>
+                </div>
+
+                <!-- Produto 7 - Óleo CBA -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://i.ibb.co/TxcpYP81/file-0000000045f071f5845e1a8383d1ae6a-1.png" alt="Chá Relaxante da Flor Encantada">
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-name">Óleo CBA – O Canabidiol Amazônico</h3>
+                        <p class="product-description">O Óleo CBA, conhecido como Canabidiol Amazônico, é um blend exclusivo de óleos naturais da Amazônia — como copaíba, andiroba e tucumã — formulado para simular os efeitos do CBD sem conter nenhum ingrediente da Flor Encantada (cannabis). Uma alternativa 100% legal, segura e versátil para quem busca bem-estar natural.</p>
+                        <div class="product-price">R$ 150,00</div>
+                        <a href="https://mpago.la/33kWX8q" class="btn buy-btn" target="_blank">Comprar Agora</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção sobre -->
+    <section class="about" id="sobre">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Sobre A Flor Encantada</h2>
+                    <p>A Flor Encantada nasceu há cinco anos com o propósito de facilitar o acesso ao poder medicinal da Cannabis, oferecendo produtos fitoterápicos artesanais produzidos com qualidade, responsabilidade e profundo respeito pela planta.</p>
+                    <p>Ao longo dessa jornada, já ajudamos inúmeras famílias com soluções naturais que promovem alívio, equilíbrio e bem-estar.</p>
+                    <p>Hoje, nossa missão permanece firme: encantar vidas através da cura natural, tornando o cuidado com a planta acessível, seguro e humanizado para todos que precisam.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://i.ibb.co/JwMXBzH6/file-000000002d6061f5ae3dafb06ce9055d.png" alt="Farmácia de produtos naturais">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção Política de Privacidade -->
+    <section class="privacy-policy" id="privacidade">
+        <div class="container">
+            <div class="privacy-content">
+                <h2>Política de Privacidade</h2>
+                <p><strong>A Flor Encantada</strong> garante total discrição e segurança das informações dos clientes. Coletamos apenas os dados necessários para atendimento e entrega, e não vendemos nem compartilhamos informações com terceiros, exceto parceiros essenciais.</p>
+                
+                <p>Mantemos os dados protegidos e apenas pelo tempo necessário. O cliente pode solicitar, correção ou exclusão de suas informações a qualquer momento.</p>
+                
+                <p>Pedimos também que nossos clientes mantenham discrição sobre a loja, evitando divulgar informações sobre nossos serviços ou produtos a pessoas não confiáveis, para preservar a segurança e a privacidade de todos.</p>
+                
+                <p>Para qualquer dúvida sobre nossa política de privacidade ou para exercer seus direitos sobre seus dados pessoais, entre em contato conosco através dos canais de atendimento disponíveis.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer id="contato">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <p>Telefone: (92) 993606576</p>
+                    <p>Email: aflorencantada@gmail.com </p>
+                    <p>Enviamos para todo o Brasil</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Horário de Funcionamento</h3>
+                    <p>Segunda a Sexta: 9h às 18h</p>
+                    <p>Sábado: 9h às 14h</p>
+                    <p>Domingo: Fechado</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Links Rápidos</h3>
+                    <a href="#produtos">Produtos</a>
+                    <a href="#sobre">Sobre Nós</a>
+                    <a href="#privacidade">Política de Privacidade</a>
+                    <a href="#">Termos de Uso</a>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2020 A Flor Encantada - Todos os direitos reservados</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão flutuante do WhatsApp -->
+    <a href="https://wa.me/message/OSUNFE5MFOZ7P1" class="whatsapp-float" target="_blank">
+        <span style="font-size: 32px;">💬</span>
+    </a>
+
+    <script>
+        // Adicionar funcionalidade para rolagem suave
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
