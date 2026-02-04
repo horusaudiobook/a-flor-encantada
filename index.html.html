@@ -123,9 +123,83 @@
             background-color: #b91c1c;
         }
         
+        /* Seção de Vídeo */
+        .video-section {
+            padding: 80px 0 40px;
+            background-color: #f0f7f4;
+        }
+        
+        .video-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2a7f62;
+            font-size: 32px;
+        }
+        
+        .video-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; /* Proporção 16:9 */
+            height: 0;
+        }
+        
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .video-description {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 18px;
+            color: #555;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+            padding: 0 20px;
+        }
+        
+        .video-topic {
+            background-color: #e8f4f0;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 25px;
+            border-left: 5px solid #2a7f62;
+        }
+        
+        .video-topic h3 {
+            color: #2a7f62;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        
+        .video-topic ul {
+            list-style-position: inside;
+            margin-left: 15px;
+        }
+        
+        .video-topic li {
+            margin-bottom: 8px;
+            color: #555;
+        }
+        
         /* Seção de produtos */
         .products {
-            padding: 80px 0;
+            padding: 60px 0 80px;
         }
         
         .section-title {
@@ -405,6 +479,16 @@
             .hero p {
                 font-size: 18px;
             }
+            
+            .video-title {
+                font-size: 28px;
+                margin-bottom: 30px;
+            }
+            
+            .video-description {
+                font-size: 16px;
+                padding: 0 15px;
+            }
 
             .btn-container {
                 flex-direction: column;
@@ -428,6 +512,16 @@
                 margin: 0 15px;
             }
         }
+        
+        @media (max-width: 480px) {
+            .video-title {
+                font-size: 24px;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -441,6 +535,7 @@
                 </div>
                 <nav>
                     <ul>
+                        <li><a href="#video">Vídeo</a></li>
                         <li><a href="#produtos">Produtos</a></li>
                         <li><a href="#sobre">Sobre</a></li>
                         <li><a href="#privacidade">Privacidade</a></li>
@@ -456,7 +551,43 @@
         <div class="container">
             <h2>A cura vem da natureza!</h2>
             <p>Comprove o poder da Flor Encantada com nossa linha completa de fitoterápicos de alta qualidade para equilibrar o corpo e a mente.</p>
-            <a href="#produtos" class="btn">Ver Produtos</a>
+            <a href="#video" class="btn">Ver Vídeo</a>
+        </div>
+    </section>
+
+    <!-- Seção de Vídeo -->
+    <section class="video-section" id="video">
+        <div class="container">
+            <h2 class="video-title">Cannabis Medicinal: Histórias de Transformação</h2>
+            <div class="video-container">
+                <div class="video-wrapper">
+                    <!-- VÍDEO CORRETAMENTE CONFIGURADO -->
+                    <iframe 
+                        src="https://www.youtube.com/embed/199L_jpgblY" 
+                        title="Cannabis no tratamento de crianças neuroatípicas - A Flor Encantada"
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+            
+            <div class="video-description">
+                <p>Este episódio especial apresenta a emocionante história da <strong>Associação Semente do Amanhã</strong>, criada por mães de crianças neuroatípicas que encontraram na cannabis medicinal uma nova esperança para a qualidade de vida de seus filhos.</p>
+                
+                <div class="video-topic">
+                    <h3>O que você vai aprender neste vídeo:</h3>
+                    <ul>
+                        <li>A jornada de mães com crianças com paralisia cerebral e condições neurológicas</li>
+                        <li>Como as associações de cannabis medicinal funcionam no Brasil</li>
+                        <li>A importância do apoio coletivo e compartilhamento de experiências</li>
+                        <li>O papel das universidades e instituições parceiras no tratamento</li>
+                        <li>Caminhos acessíveis para famílias que buscam tratamento com canabidiol (CBD)</li>
+                    </ul>
+                </div>
+                
+                <p>Este conteúdo é especialmente valioso para famílias que buscam informações confiáveis sobre tratamentos naturais e alternativas terapêuticas seguras.</p>
+            </div>
         </div>
     </section>
 
@@ -638,10 +769,10 @@
                 </div>
                 <div class="footer-section">
                     <h3>Links Rápidos</h3>
+                    <a href="#video">Nosso Vídeo</a>
                     <a href="#produtos">Produtos</a>
                     <a href="#sobre">Sobre Nós</a>
                     <a href="#privacidade">Política de Privacidade</a>
-                    <a href="#">Termos de Uso</a>
                 </div>
             </div>
             <div class="copyright">
