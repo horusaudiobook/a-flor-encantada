@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>A FLOR ENCANTADA - Produtos Naturais</title>
     <style>
-        /* Reset e estilos gerais */
         * {
             margin: 0;
             padding: 0;
@@ -25,7 +24,6 @@
             padding: 0 20px;
         }
         
-        /* Cabeçalho */
         header {
             background-color: #2a7f62;
             color: white;
@@ -73,7 +71,6 @@
             color: #e0f7e9;
         }
         
-        /* Banner principal */
         .hero {
             background: linear-gradient(rgba(42, 127, 98, 0.8), rgba(42, 127, 98, 0.9)), url('https://images.unsplash.com/photo-1585435557343-3b092031d5ad?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
             background-size: cover;
@@ -123,7 +120,6 @@
             background-color: #b91c1c;
         }
         
-        /* Seção de Vídeo */
         .video-section {
             padding: 80px 0 40px;
             background-color: #f0f7f4;
@@ -148,7 +144,7 @@
         
         .video-wrapper {
             position: relative;
-            padding-bottom: 56.25%; /* Proporção 16:9 */
+            padding-bottom: 56.25%;
             height: 0;
         }
         
@@ -197,7 +193,6 @@
             color: #555;
         }
         
-        /* Seção de produtos */
         .products {
             padding: 60px 0 80px;
         }
@@ -303,7 +298,6 @@
             gap: 10px;
         }
         
-        /* Seção sobre */
         .about {
             background-color: #e8f4f0;
             padding: 80px 0;
@@ -337,7 +331,6 @@
             display: block;
         }
 
-        /* Seção Política de Privacidade */
         .privacy-policy {
             background-color: #f8f9fa;
             padding: 60px 0;
@@ -363,7 +356,119 @@
             line-height: 1.8;
         }
         
-        /* Botão flutuante do WhatsApp */
+        /* Modal de identificação */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            animation: modalFadeIn 0.3s ease;
+        }
+        
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-content h3 {
+            color: #2a7f62;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+        
+        .modal-content input {
+            width: 100%;
+            padding: 12px 15px;
+            margin: 10px 0;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        .modal-content input:focus {
+            outline: none;
+            border-color: #2a7f62;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .modal-buttons button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-confirm {
+            background-color: #2a7f62;
+            color: white;
+        }
+        
+        .btn-confirm:hover {
+            background-color: #1e5f4a;
+        }
+        
+        .btn-cancel {
+            background-color: #e0e0e0;
+            color: #333;
+        }
+        
+        .btn-cancel:hover {
+            background-color: #ccc;
+        }
+        
+        /* Toast de notificação */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            background-color: #2a7f62;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            z-index: 2001;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+        }
+        
         .whatsapp-float {
             position: fixed;
             width: 60px;
@@ -418,7 +523,6 @@
             }
         }
 
-        /* Rodapé */
         footer {
             background-color: #2a7f62;
             color: white;
@@ -456,7 +560,6 @@
             padding-top: 20px;
         }
         
-        /* Responsividade */
         @media (max-width: 768px) {
             .header-content {
                 flex-direction: column;
@@ -525,7 +628,6 @@
     </style>
 </head>
 <body>
-    <!-- Cabeçalho -->
     <header>
         <div class="container">
             <div class="header-content">
@@ -546,7 +648,6 @@
         </div>
     </header>
 
-    <!-- Banner principal -->
     <section class="hero">
         <div class="container">
             <h2>A cura vem da natureza!</h2>
@@ -555,13 +656,12 @@
         </div>
     </section>
 
-    <!-- Seção de Vídeo -->
+    <!-- SEÇÃO DE VÍDEO - TOTALMENTE PRESERVADA -->
     <section class="video-section" id="video">
         <div class="container">
             <h2 class="video-title">Cannabis Medicinal: Histórias de Transformação</h2>
             <div class="video-container">
                 <div class="video-wrapper">
-                    <!-- VÍDEO CORRETAMENTE CONFIGURADO -->
                     <iframe 
                         src="https://www.youtube.com/embed/199L_jpgblY" 
                         title="Cannabis no tratamento de crianças neuroatípicas - A Flor Encantada"
@@ -591,12 +691,10 @@
         </div>
     </section>
 
-    <!-- Seção de produtos -->
     <section class="products" id="produtos">
         <div class="container">
             <h2 class="section-title">Nossos Produtos</h2>
             <div class="products-grid">
-                <!-- Produto 1 - Lubrificante Íntimo Natural -->
                 <div class="product-card">
                     <div class="product-image">
                         <img src="https://i.ibb.co/R4ZJYfqk/file-000000006af4720e877de025e66b4f4a.png">
@@ -617,13 +715,12 @@
                         </div>
                         
                         <div class="btn-container">
-                            <a href="https://mpago.li/21pk8Q7" class="btn btn-small" target="_blank">Comprar 10ml</a>
-                            <a href="https://mpago.la/1UDpNKi" class="btn btn-small" target="_blank">Comprar 30ml</a>
+                            <button class="btn btn-small purchase-btn" data-product="Lubrificante Íntimo Natural" data-size="10ml" data-price="60.00" data-payment-link="https://mpago.li/21pk8Q7">Comprar 10ml</button>
+                            <button class="btn btn-small purchase-btn" data-product="Lubrificante Íntimo Natural" data-size="30ml" data-price="100.00" data-payment-link="https://mpago.la/1UDpNKi">Comprar 30ml</button>
                         </div>
                     </div>
                 </div>
                 
-                <!-- Produto 2 - Óleo Pet -->
                 <div class="product-card">
                     <div class="product-image">
                         <img src="https://i.ibb.co/d4P73pyw/file-000000004d5071f5bceadfd87c998835.png" alt="Óleo Pet – Uso Veterinário">
@@ -644,13 +741,12 @@
                         </div>
                         
                         <div class="btn-container">
-                            <a href="https://mpago.la/2hxW1Ai" class="btn btn-small" target="_blank">Comprar 10ml</a>
-                            <a href="https://mpago.la/1B5r7zV" class="btn btn-small" target="_blank">Comprar 30ml</a>
+                            <button class="btn btn-small purchase-btn" data-product="Óleo Pet" data-size="10ml" data-price="88.00" data-payment-link="https://mpago.la/2hxW1Ai">Comprar 10ml</button>
+                            <button class="btn btn-small purchase-btn" data-product="Óleo Pet" data-size="30ml" data-price="161.00" data-payment-link="https://mpago.la/1B5r7zV">Comprar 30ml</button>
                         </div>
                     </div>
                 </div>
                 
-                <!-- Produto 3 - Óleo Full Spectrum -->
                 <div class="product-card">
                     <div class="product-image">
                         <img src="https://i.ibb.co/5XgRyBD7/file-00000000064471f5924ca06ffa3243fa.png" alt="Óleo Full Spectrum – Extrato Completo da Flor">
@@ -659,11 +755,10 @@
                         <h3 class="product-name">Óleo Full Spectrum</h3>
                         <p class="product-description">Formulação integral que preserva todo o potencial terapêutico da planta. Contém canabinoides, terpenos e compostos naturais que atuam em conjunto para oferecer um efeito mais amplo e eficaz.</p>
                         <div class="product-price">R$ 333,00</div>
-                        <a href="https://mpago.la/1rJ4hTF" class="btn buy-btn" target="_blank">Comprar Agora</a>
+                        <button class="btn buy-btn purchase-btn" data-product="Óleo Full Spectrum" data-size="30ml" data-price="333.00" data-payment-link="https://mpago.la/1rJ4hTF">Comprar Agora</button>
                     </div>
                 </div>
                 
-                <!-- Produto 4 - Óleo Cannabidiol -->
                 <div class="product-card">
                     <div class="product-image">
                         <img src="https://i.ibb.co/1YcWXLyD/file-00000000a34871f58249b6e791b610ea.png" alt="Óleo Cannabidiol">
@@ -672,11 +767,10 @@
                         <h3 class="product-name">Óleo Cannabidiol (CBD)</h3>
                         <p class="product-description">Extraído exclusivamente do canabidiol (CBD), o componente mais clássico e pioneiro da planta. Por ser isolado, oferece uma ação mais suave e gradual, ideal para quem busca resultados consistentes com menor intensidade de efeitos.</p>
                         <div class="product-price">R$ 388,00</div>
-                        <a href="https://mpago.la/16yCJ6T" class="btn buy-btn" target="_blank">Comprar Agora</a>
+                        <button class="btn buy-btn purchase-btn" data-product="Óleo Cannabidiol (CBD)" data-size="30ml" data-price="388.00" data-payment-link="https://mpago.la/16yCJ6T">Comprar Agora</button>
                     </div>
                 </div>
                 
-                <!-- Produto 5 - Óleo Broad Spectrum -->
                 <div class="product-card">
                     <div class="product-image">
                         <img src="https://i.ibb.co/Pqp3v6Y/file-000000008e7871f5ac4ade71e51c23e6.png" alt="Óleo Broad Spectrum – Espectro Amplo">
@@ -685,11 +779,10 @@
                         <h3 class="product-name">Óleo Broad Spectrum</h3>
                         <p class="product-description">Extrato purificado que preserva diversos canabinoides e terpenos da planta, porém sem THC. Mantém boa parte do efeito comitiva, entregando potência terapêutica com mais segurança para quem busca zero psicoatividade.</p>
                         <div class="product-price">R$ 350,00</div>
-                        <a href="https://mpago.la/2Z6M9QT" class="btn buy-btn" target="_blank">Comprar Agora</a>
+                        <button class="btn buy-btn purchase-btn" data-product="Óleo Broad Spectrum" data-size="30ml" data-price="350.00" data-payment-link="https://mpago.la/2Z6M9QT">Comprar Agora</button>
                     </div>
                 </div>
                 
-                <!-- Produto 6 - Óleo Extra Forte -->
                 <div class="product-card">
                     <div class="product-image">
                         <img src="https://i.ibb.co/cSYCyhf1/file-000000003ac071f59f676a580db7baae.png" alt="Óleo Extra Forte – Concentração Maior">
@@ -698,27 +791,25 @@
                         <h3 class="product-name">Óleo Extra Forte</h3>
                         <p class="product-description">Formulação de alta potência, desenvolvida para quem precisa de resultados mais intensos e rápidos. Possui maior concentração de compostos ativos, oferecendo uma ação profunda e eficaz mesmo em casos mais resistentes.</p>
                         <div class="product-price">R$ 420,00</div>
-                        <a href="https://mpago.la/2uPdNWU" class="btn buy-btn" target="_blank">Comprar Agora</a>
+                        <button class="btn buy-btn purchase-btn" data-product="Óleo Extra Forte" data-size="30ml" data-price="420.00" data-payment-link="https://mpago.la/2uPdNWU">Comprar Agora</button>
                     </div>
                 </div>
 
-                <!-- Produto 7 - Óleo CBA -->
                 <div class="product-card">
                     <div class="product-image">
-                        <img src="https://i.ibb.co/TxcpYP81/file-0000000045f071f5845e1a8383d1ae6a-1.png" alt="Chá Relaxante da Flor Encantada">
+                        <img src="https://i.ibb.co/TxcpYP81/file-0000000045f071f5845e1a8383d1ae6a-1.png" alt="Óleo CBA">
                     </div>
                     <div class="product-info">
                         <h3 class="product-name">Óleo CBA – O Canabidiol Amazônico</h3>
                         <p class="product-description">O Óleo CBA, conhecido como Canabidiol Amazônico, é um blend exclusivo de óleos naturais da Amazônia — como copaíba, andiroba e tucumã — formulado para simular os efeitos do CBD sem conter nenhum ingrediente da Flor Encantada (cannabis). Uma alternativa 100% legal, segura e versátil para quem busca bem-estar natural.</p>
-                        <div class="product-price">R$ 150,00</div>
-                        <a href="https://mpago.la/33kWX8q" class="btn buy-btn" target="_blank">Comprar Agora</a>
+                        <div class="product-price">R$ 10,00</div>
+                        <button class="btn buy-btn purchase-btn" data-product="Óleo CBA" data-size="30ml" data-price="150.00" data-payment-link="https://mpago.la/33kWX8q">Comprar Agora</button>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Seção sobre -->
     <section class="about" id="sobre">
         <div class="container">
             <div class="about-content">
@@ -735,7 +826,6 @@
         </div>
     </section>
 
-    <!-- Seção Política de Privacidade -->
     <section class="privacy-policy" id="privacidade">
         <div class="container">
             <div class="privacy-content">
@@ -751,7 +841,6 @@
         </div>
     </section>
 
-    <!-- Rodapé -->
     <footer id="contato">
         <div class="container">
             <div class="footer-content">
@@ -781,29 +870,243 @@
         </div>
     </footer>
 
-    <!-- Botão flutuante do WhatsApp -->
     <a href="https://wa.me/message/OSUNFE5MFOZ7P1" class="whatsapp-float" target="_blank">
         <span style="font-size: 32px;">💬</span>
     </a>
 
+    <!-- Modal de Identificação do Cliente -->
+    <div id="customerModal" class="modal">
+        <div class="modal-content">
+            <h3>📋 Identifique seu Pedido</h3>
+            <p>Informe seus dados para que possamos identificar seu pagamento:</p>
+            <input type="text" id="customerName" placeholder="Seu nome completo *" required>
+            <input type="tel" id="customerPhone" placeholder="WhatsApp com DDD (ex: 11999999999) *" required>
+            <input type="text" id="customerCity" placeholder="Sua cidade">
+            <div class="modal-buttons">
+                <button class="btn-cancel" id="cancelModal">Cancelar</button>
+                <button class="btn-confirm" id="confirmPurchase">Confirmar Compra</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast de notificação -->
+    <div id="toast" class="toast">
+        <span id="toastMessage"></span>
+    </div>
+
     <script>
-        // Adicionar funcionalidade para rolagem suave
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                if(targetId === '#') return;
-                
-                const targetElement = document.querySelector(targetId);
-                if(targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
+        // Variável para armazenar os dados da compra atual
+        let currentPurchase = null;
+        let orderCounter = localStorage.getItem('orderCounter') ? parseInt(localStorage.getItem('orderCounter')) : 1000;
+        
+        // Função para mostrar toast
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.textContent = message;
+            toast.style.backgroundColor = isError ? '#dc2626' : '#2a7f62';
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+                toast.style.backgroundColor = '#2a7f62';
+            }, 4000);
+        }
+        
+        // Função para gerar número de pedido único
+        function generateOrderNumber() {
+            orderCounter++;
+            localStorage.setItem('orderCounter', orderCounter);
+            const date = new Date();
+            const day = String(date.getDate()).padStart(2, '0');
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            return `FLOR-${day}${month}-${orderCounter}`;
+        }
+        
+        // Função para formatar preço
+        function formatPrice(price) {
+            return `R$ ${parseFloat(price).toFixed(2).replace('.', ',')}`;
+        }
+        
+        // Função para abrir o modal
+        function openModal(purchaseData) {
+            currentPurchase = purchaseData;
+            const modal = document.getElementById('customerModal');
+            modal.classList.add('active');
+            
+            // Limpar campos
+            document.getElementById('customerName').value = '';
+            document.getElementById('customerPhone').value = '';
+            document.getElementById('customerCity').value = '';
+        }
+        
+        // Função para fechar modal
+        function closeModal() {
+            const modal = document.getElementById('customerModal');
+            modal.classList.remove('active');
+            currentPurchase = null;
+        }
+        
+        // Função para salvar pedido no localStorage
+        function saveOrder(orderData) {
+            const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            orders.unshift(orderData);
+            while(orders.length > 100) orders.pop();
+            localStorage.setItem('orders', JSON.stringify(orders));
+        }
+        
+        // Função para enviar mensagem ao WhatsApp
+        function sendToWhatsApp(orderData) {
+            const message = `*🛒 NOVO PEDIDO - A FLOR ENCANTADA*%0A%0A` +
+                `*📋 NÚMERO DO PEDIDO:* ${orderData.orderNumber}%0A` +
+                `*👤 CLIENTE:* ${orderData.customerName}%0A` +
+                `*📱 WHATSAPP:* ${orderData.customerPhone}%0A` +
+                `*📍 CIDADE:* ${orderData.customerCity || 'Não informada'}%0A` +
+                `*📦 PRODUTO:* ${orderData.productName}%0A` +
+                `*📏 TAMANHO:* ${orderData.size}%0A` +
+                `*💰 VALOR:* ${formatPrice(orderData.price)}%0A` +
+                `*⏰ DATA/HORA:* ${orderData.timestamp}%0A` +
+                `*🔗 LINK PAGAMENTO:* ${orderData.paymentLink}%0A%0A` +
+                `_✅ APÓS O PAGAMENTO, ENVIE O COMPROVANTE PARA ESTE MESMO NÚMERO COM O NÚMERO DO PEDIDO!_`;
+            
+            const storeWhatsApp = "5592993606576";
+            const url = `https://wa.me/${storeWhatsApp}?text=${message}`;
+            window.open(url, '_blank');
+        }
+        
+        // Função principal de compra
+        function handlePurchase(button) {
+            const productName = button.getAttribute('data-product');
+            const size = button.getAttribute('data-size') || '30ml';
+            const price = button.getAttribute('data-price');
+            const paymentLink = button.getAttribute('data-payment-link');
+            
+            if (!productName || !price || !paymentLink) {
+                showToast("Erro: informações do produto incompletas", true);
+                return;
+            }
+            
+            const purchaseData = {
+                productName,
+                size,
+                price,
+                paymentLink
+            };
+            
+            openModal(purchaseData);
+        }
+        
+        // Confirmar compra no modal
+        function confirmPurchase() {
+            if (!currentPurchase) return;
+            
+            const customerName = document.getElementById('customerName').value.trim();
+            const customerPhone = document.getElementById('customerPhone').value.trim();
+            const customerCity = document.getElementById('customerCity').value.trim();
+            
+            if (!customerName || !customerPhone) {
+                showToast("⚠️ Por favor, informe seu NOME e WHATSAPP!", true);
+                return;
+            }
+            
+            const cleanPhone = customerPhone.replace(/\D/g, '');
+            if (cleanPhone.length < 10 || cleanPhone.length > 11) {
+                showToast("⚠️ Telefone inválido! Use apenas números com DDD (ex: 11999999999)", true);
+                return;
+            }
+            
+            const orderNumber = generateOrderNumber();
+            const timestamp = new Date().toLocaleString('pt-BR');
+            
+            const orderData = {
+                orderNumber: orderNumber,
+                customerName: customerName,
+                customerPhone: cleanPhone,
+                customerCity: customerCity,
+                productName: currentPurchase.productName,
+                size: currentPurchase.size,
+                price: currentPurchase.price,
+                paymentLink: currentPurchase.paymentLink,
+                timestamp: timestamp
+            };
+            
+            saveOrder(orderData);
+            closeModal();
+            showToast(`✅ Pedido #${orderNumber} registrado! Redirecionando para pagamento...`);
+            sendToWhatsApp(orderData);
+            
+            setTimeout(() => {
+                window.open(currentPurchase.paymentLink, '_blank');
+            }, 1500);
+        }
+        
+        // Adicionar eventos aos botões de compra
+        document.addEventListener('DOMContentLoaded', function() {
+            const purchaseButtons = document.querySelectorAll('.purchase-btn');
+            purchaseButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    handlePurchase(this);
+                });
+            });
+            
+            const modal = document.getElementById('customerModal');
+            const cancelBtn = document.getElementById('cancelModal');
+            const confirmBtn = document.getElementById('confirmPurchase');
+            
+            cancelBtn.addEventListener('click', closeModal);
+            confirmBtn.addEventListener('click', confirmPurchase);
+            
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeModal();
                 }
             });
+            
+            const inputs = modal.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        confirmPurchase();
+                    }
+                });
+            });
+            
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#') return;
+                    if (href.includes('wa.me')) return;
+                    
+                    e.preventDefault();
+                    const targetElement = document.querySelector(href);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            console.log("%c✨ A FLOR ENCANTADA - Sistema de Identificação Ativo ✨", "color: #2a7f62; font-size: 16px");
+            console.log("%c📋 Para ver o relatório de pedidos, digite: relatorio()", "color: #666; font-size: 12px");
         });
+        
+        // Função para gerar relatório (acessível pelo console)
+        window.relatorio = function() {
+            const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+            if(orders.length === 0) {
+                showToast("📭 Nenhum pedido registrado ainda");
+                return;
+            }
+            
+            let report = "📊 RELATÓRIO DE PEDIDOS\n" + "=".repeat(50) + "\n";
+            orders.forEach(order => {
+                report += `\n🆔 ${order.orderNumber} | ${order.customerName} | ${order.productName} | ${formatPrice(order.price)}`;
+            });
+            console.log(report);
+            showToast(`📊 ${orders.length} pedido(s) registrado(s) - veja no console (F12)`);
+        };
     </script>
 </body>
 </html>
